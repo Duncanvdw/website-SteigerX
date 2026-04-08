@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestelling bevestigd | Steiger X</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/jpeg" href="Brand_assets/Steiger_X_Logo.JPG" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --green:#39E535; --green-dk:#28B825; --dark:#111111; --white:#FFFFFF; --font-h:'Barlow Condensed',sans-serif; --font-b:'DM Sans',sans-serif; }
+    * { cursor: none !important; }
+    @media (hover:none),(pointer:coarse) { * { cursor: auto !important; } .cursor-dot { display:none !important; } }
+    body { font-family: var(--font-b); color: var(--white); background: var(--dark); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+
+    .cursor-dot { position:fixed; top:0; left:0; width:7px; height:7px; background:var(--green); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); transition:width .18s,height .18s; will-change:left,top; }
+    .cursor-dot.is-hover { width:11px; height:11px; }
+    .cursor-ripple { position:fixed; border-radius:50%; border:1.5px solid var(--green); pointer-events:none; z-index:99997; transform:translate(-50%,-50%) scale(0); opacity:1; animation:cursor-ripple-out var(--dur,.6s) ease-out forwards; }
+    @keyframes cursor-ripple-out { to { transform:translate(-50%,-50%) scale(1); opacity:0; } }
+
+    nav { position:fixed; inset:0 0 auto 0; z-index:200; background:rgba(17,17,17,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(57,229,53,0.15); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:0 2.5rem; height:72px; display:flex; align-items:center; justify-content:space-between; }
+    .nav-brand { display:flex; align-items:center; gap:.75rem; }
+    .nav-logo { width:40px; height:40px; border-radius:9px; object-fit:cover; }
+    .nav-name { font-family:var(--font-h); font-size:1.45rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-name span { color:var(--green); }
+    @media (max-width:768px) { .nav-inner { padding:0 1.25rem; } }
+
+    main { flex:1; display:flex; align-items:center; justify-content:center; padding:calc(72px + 3rem) 1.5rem 4rem; }
+
+    .success-card {
+      max-width:540px; width:100%; background:#181818;
+      border:1px solid rgba(57,229,53,.2); border-radius:14px;
+      padding:3rem 2.5rem; text-align:center;
+      animation:fadeUp .5s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:560px) { .success-card { padding:2rem 1.5rem; } }
+
+    .check-circle {
+      width:72px; height:72px; border-radius:50%;
+      background:rgba(57,229,53,.1); border:1px solid rgba(57,229,53,.3);
+      display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem;
+    }
+    .check-circle svg { width:34px; height:34px; stroke:var(--green); fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+
+    .success-eyebrow { font-family:var(--font-h); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--green); margin-bottom:.6rem; }
+    .success-title { font-family:var(--font-h); font-size:2.5rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; line-height:1.1; margin-bottom:1rem; }
+    .success-text { font-size:.9rem; color:rgba(255,255,255,.55); line-height:1.7; margin-bottom:2rem; }
+    .success-text strong { color:rgba(255,255,255,.8); }
+
+    .info-pills { display:flex; flex-direction:column; gap:.6rem; margin-bottom:2rem; }
+    .info-pill { display:flex; align-items:center; gap:.75rem; background:#111; border:1px solid rgba(255,255,255,.08); border-radius:7px; padding:.7rem 1rem; text-align:left; }
+    .info-pill-icon { width:32px; height:32px; border-radius:5px; background:rgba(57,229,53,.08); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .info-pill-icon svg { width:16px; height:16px; stroke:var(--green); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .info-pill-text { font-size:.8rem; color:rgba(255,255,255,.6); }
+    .info-pill-text strong { color:rgba(255,255,255,.85); display:block; font-size:.85rem; }
+
+    .btn-back { display:inline-block; padding:.75rem 2rem; background:var(--green); color:var(--dark); font-family:var(--font-h); font-size:.95rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; border-radius:5px; transition:background .22s, transform .18s; }
+    .btn-back:hover { background:var(--green-dk); transform:translateY(-1px); }
+    .btn-home { display:block; margin-top:.75rem; font-size:.78rem; color:rgba(255,255,255,.3); transition:color .18s; }
+    .btn-home:hover { color:rgba(255,255,255,.6); }
+
+    footer { background:#0d0d0d; border-top:1px solid rgba(255,255,255,.06); padding:1.5rem 2rem; }
+    .footer-copy { text-align:center; font-size:.75rem; color:rgba(255,255,255,.2); }
+  </style>
+</head>
+<body>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="Brand_assets/Steiger_X_Logo.JPG" alt="Steiger X logo" class="nav-logo" />
+      <span class="nav-name">STEIGER<span>X</span></span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <div class="success-card">
+
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+
+    <div class="success-eyebrow">Betaling geslaagd</div>
+    <h1 class="success-title">Bedankt<br>voor uw<br>bestelling!</h1>
+    <p class="success-text">
+      Uw betaling is ontvangen en uw bestelling is geregistreerd.<br>
+      <strong>U ontvangt een bevestiging per e-mail.</strong><br>
+      Wij nemen zo spoedig mogelijk contact met u op over de levering.
+    </p>
+
+    <div class="info-pills">
+      <div class="info-pill">
+        <div class="info-pill-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 0112.21 2a2 2 0 012 2.18v3a2 2 0 01-1.45 1.94l-.49.16A17 17 0 0015.07 12l.16-.49A2 2 0 0117 9.54"/></svg>
+        </div>
+        <div class="info-pill-text">
+          <strong>Wij bellen u</strong>
+          Binnen 1 werkdag nemen wij contact op over de levering
+        </div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 3h22v13a2 2 0 01-2 2H3a2 2 0 01-2-2V3z"/><path d="M16 21H8M12 17v4"/></svg>
+        </div>
+        <div class="info-pill-text">
+          <strong>Bevestiging per e-mail</strong>
+          Een kopie van uw bestelling is verstuurd naar uw e-mailadres
+        </div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3m-4 9h8a2 2 0 002-2v-5a2 2 0 00-2-2h-8a2 2 0 00-2 2v5a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="info-pill-text">
+          <strong>Vragen?</strong>
+          info@steigerx.nl · 06 40 92 97 72
+        </div>
+      </div>
+    </div>
+
+    <a href="webshop.html" class="btn-back">Terug naar de webshop</a>
+    <a href="index.html" class="btn-home">Naar de homepage</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-copy">© 2025 Steiger X — Alle rechten voorbehouden</div>
+</footer>
+
+<script>
+// Winkelwagen leegmaken na succesvolle betaling
+try { localStorage.removeItem('sx_cart'); } catch(e) {}
+
+const dot = document.getElementById('cursor-dot');
+document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'cursor-ripple';
+  r.style.cssText = 'left:'+e.clientX+'px;top:'+e.clientY+'px;width:26px;height:26px;--dur:.5s';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+});
+document.querySelectorAll('a').forEach(el => {
+  el.addEventListener('mouseenter', () => dot.classList.add('is-hover'));
+  el.addEventListener('mouseleave', () => dot.classList.remove('is-hover'));
+});
+</script>
+</body>
+</html>

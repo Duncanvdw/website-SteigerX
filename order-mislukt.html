@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betaling niet geslaagd | Steiger X</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/jpeg" href="Brand_assets/Steiger_X_Logo.JPG" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --green:#39E535; --green-dk:#28B825; --dark:#111111; --white:#FFFFFF; --font-h:'Barlow Condensed',sans-serif; --font-b:'DM Sans',sans-serif; }
+    * { cursor: none !important; }
+    @media (hover:none),(pointer:coarse) { * { cursor: auto !important; } .cursor-dot { display:none !important; } }
+    body { font-family: var(--font-b); color: var(--white); background: var(--dark); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+
+    .cursor-dot { position:fixed; top:0; left:0; width:7px; height:7px; background:var(--green); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); transition:width .18s,height .18s; will-change:left,top; }
+    .cursor-dot.is-hover { width:11px; height:11px; }
+    .cursor-ripple { position:fixed; border-radius:50%; border:1.5px solid var(--green); pointer-events:none; z-index:99997; transform:translate(-50%,-50%) scale(0); opacity:1; animation:cursor-ripple-out var(--dur,.6s) ease-out forwards; }
+    @keyframes cursor-ripple-out { to { transform:translate(-50%,-50%) scale(1); opacity:0; } }
+
+    nav { position:fixed; inset:0 0 auto 0; z-index:200; background:rgba(17,17,17,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(57,229,53,0.15); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:0 2.5rem; height:72px; display:flex; align-items:center; justify-content:space-between; }
+    .nav-brand { display:flex; align-items:center; gap:.75rem; }
+    .nav-logo { width:40px; height:40px; border-radius:9px; object-fit:cover; }
+    .nav-name { font-family:var(--font-h); font-size:1.45rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-name span { color:var(--green); }
+    @media (max-width:768px) { .nav-inner { padding:0 1.25rem; } }
+
+    main { flex:1; display:flex; align-items:center; justify-content:center; padding:calc(72px + 3rem) 1.5rem 4rem; }
+
+    .failed-card {
+      max-width:520px; width:100%; background:#181818;
+      border:1px solid rgba(255,80,80,.18); border-radius:14px;
+      padding:3rem 2.5rem; text-align:center;
+      animation:fadeUp .5s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:560px) { .failed-card { padding:2rem 1.5rem; } }
+
+    .x-circle {
+      width:72px; height:72px; border-radius:50%;
+      background:rgba(255,80,80,.08); border:1px solid rgba(255,80,80,.25);
+      display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem;
+    }
+    .x-circle svg { width:32px; height:32px; stroke:#ff6060; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+
+    .failed-eyebrow { font-family:var(--font-h); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#ff6060; margin-bottom:.6rem; }
+    .failed-title { font-family:var(--font-h); font-size:2.4rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; line-height:1.1; margin-bottom:1rem; }
+    .failed-text { font-size:.9rem; color:rgba(255,255,255,.5); line-height:1.7; margin-bottom:2rem; }
+    .failed-text strong { color:rgba(255,255,255,.75); }
+
+    .reasons { background:#111; border:1px solid rgba(255,255,255,.07); border-radius:8px; padding:1.1rem 1.25rem; margin-bottom:2rem; text-align:left; }
+    .reasons-title { font-family:var(--font-h); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:.75rem; }
+    .reason { display:flex; align-items:center; gap:.6rem; font-size:.8rem; color:rgba(255,255,255,.45); padding:.25rem 0; }
+    .reason-dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.2); flex-shrink:0; }
+
+    .btn-retry { display:inline-block; padding:.75rem 2rem; background:var(--green); color:var(--dark); font-family:var(--font-h); font-size:.95rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; border-radius:5px; transition:background .22s, transform .18s; }
+    .btn-retry:hover { background:var(--green-dk); transform:translateY(-1px); }
+    .btn-contact { display:block; margin-top:.75rem; font-size:.78rem; color:rgba(255,255,255,.3); transition:color .18s; }
+    .btn-contact:hover { color:rgba(255,255,255,.6); }
+
+    footer { background:#0d0d0d; border-top:1px solid rgba(255,255,255,.06); padding:1.5rem 2rem; }
+    .footer-copy { text-align:center; font-size:.75rem; color:rgba(255,255,255,.2); }
+  </style>
+</head>
+<body>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="Brand_assets/Steiger_X_Logo.JPG" alt="Steiger X logo" class="nav-logo" />
+      <span class="nav-name">STEIGER<span>X</span></span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <div class="failed-card">
+
+    <div class="x-circle">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+
+    <div class="failed-eyebrow">Betaling niet geslaagd</div>
+    <h1 class="failed-title">Oeps!<br>Iets ging<br>mis.</h1>
+    <p class="failed-text">
+      Uw betaling is <strong>niet voltooid</strong>.<br>
+      Uw winkelwagen is bewaard — u kunt het eenvoudig opnieuw proberen.
+    </p>
+
+    <div class="reasons">
+      <div class="reasons-title">Mogelijke oorzaken</div>
+      <div class="reason"><div class="reason-dot"></div>Betaling geannuleerd</div>
+      <div class="reason"><div class="reason-dot"></div>Onvoldoende saldo of daglimiet bereikt</div>
+      <div class="reason"><div class="reason-dot"></div>Sessietime-out bij de bank</div>
+      <div class="reason"><div class="reason-dot"></div>Technisch probleem bij de betaalomgeving</div>
+    </div>
+
+    <a href="checkout.html" class="btn-retry">Opnieuw proberen →</a>
+    <a href="mailto:info@steigerx.nl" class="btn-contact">Hulp nodig? Mail ons op info@steigerx.nl</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-copy">© 2025 Steiger X — Alle rechten voorbehouden</div>
+</footer>
+
+<script>
+// Winkelwagen NIET leegmaken — klant kan opnieuw betalen
+const dot = document.getElementById('cursor-dot');
+document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'cursor-ripple';
+  r.style.cssText = 'left:'+e.clientX+'px;top:'+e.clientY+'px;width:26px;height:26px;--dur:.5s';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+});
+document.querySelectorAll('a').forEach(el => {
+  el.addEventListener('mouseenter', () => dot.classList.add('is-hover'));
+  el.addEventListener('mouseleave', () => dot.classList.remove('is-hover'));
+});
+</script>
+</body>
+</html>

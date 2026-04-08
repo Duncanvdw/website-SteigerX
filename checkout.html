@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afrekenen | Steiger X</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/jpeg" href="Brand_assets/Steiger_X_Logo.JPG" />
+  <link rel="apple-touch-icon" href="Brand_assets/Steiger_X_Logo.JPG" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root { --green:#39E535; --green-dk:#28B825; --dark:#111111; --card:#181818; --white:#FFFFFF; --muted:#6B7280; --font-h:'Barlow Condensed',sans-serif; --font-b:'DM Sans',sans-serif; }
+    * { cursor: none !important; }
+    @media (hover:none),(pointer:coarse) { * { cursor: auto !important; } .cursor-dot { display: none !important; } }
+    body { font-family: var(--font-b); color: var(--white); background: var(--dark); overflow-x: hidden; line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* cursor */
+    .cursor-dot { position:fixed; top:0; left:0; width:7px; height:7px; background:var(--green); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); transition:width .18s,height .18s; will-change:left,top; }
+    .cursor-dot.is-hover { width:11px; height:11px; }
+    .cursor-ripple { position:fixed; border-radius:50%; border:1.5px solid var(--green); pointer-events:none; z-index:99997; transform:translate(-50%,-50%) scale(0); opacity:1; animation:cursor-ripple-out var(--dur,.6s) ease-out forwards; }
+    @keyframes cursor-ripple-out { to { transform:translate(-50%,-50%) scale(1); opacity:0; } }
+
+    /* nav */
+    nav { position:fixed; inset:0 0 auto 0; z-index:200; background:rgba(17,17,17,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(57,229,53,0.15); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:0 2.5rem; height:72px; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .nav-brand { display:flex; align-items:center; gap:.75rem; }
+    .nav-logo { width:40px; height:40px; border-radius:9px; object-fit:cover; }
+    .nav-name { font-family:var(--font-h); font-size:1.45rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-name span { color:var(--green); }
+    .nav-step { font-family:var(--font-h); font-size:.85rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.35); }
+    @media (max-width:768px) { .nav-inner { padding:0 1.25rem; } }
+
+    /* layout */
+    .page-wrap { max-width:1100px; margin:0 auto; padding:calc(72px + 3rem) 2rem 5rem; display:grid; grid-template-columns:1fr 400px; gap:3rem; align-items:start; }
+    @media (max-width:900px) { .page-wrap { grid-template-columns:1fr; padding-top:calc(72px + 2rem); } }
+
+    /* breadcrumb */
+    .steps { display:flex; align-items:center; gap:.6rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .step { font-family:var(--font-h); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.25); }
+    .step.active { color:var(--green); }
+    .step-sep { color:rgba(255,255,255,.15); font-size:.75rem; }
+
+    /* form */
+    .form-section { background:#181818; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:2rem; }
+    .form-section-title { font-family:var(--font-h); font-size:1.1rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1.5rem; color:rgba(255,255,255,.85); }
+    .form-section-title span { color:var(--green); }
+    .fgrid2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    @media (max-width:560px) { .fgrid2 { grid-template-columns:1fr; } }
+    .fg { display:flex; flex-direction:column; gap:.4rem; }
+    .fg label { font-size:.75rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.45); }
+    .fg input, .fg select {
+      background:#111; border:1px solid rgba(255,255,255,.12); border-radius:5px;
+      color:var(--white); font-family:var(--font-b); font-size:.9rem;
+      padding:.7rem 1rem; transition:border-color .2s, box-shadow .2s; outline:none;
+    }
+    .fg input:focus, .fg select:focus { border-color:rgba(57,229,53,.5); box-shadow:0 0 0 3px rgba(57,229,53,.08); }
+    .fg input::placeholder { color:rgba(255,255,255,.2); }
+    .fg select option { background:#1a1a1a; }
+    .fg-full { grid-column:1/-1; }
+    .form-divider { height:1px; background:rgba(255,255,255,.07); margin:1.5rem 0; }
+    .fg-row { display:grid; grid-template-columns:2fr 1fr; gap:1rem; }
+    @media (max-width:560px) { .fg-row { grid-template-columns:1fr; } }
+
+    .submit-btn {
+      width:100%; padding:1rem 2rem; background:var(--green); color:var(--dark);
+      font-family:var(--font-h); font-size:1.05rem; font-weight:800; letter-spacing:.12em;
+      text-transform:uppercase; border-radius:6px; border:none;
+      transition:background .22s, transform .18s, opacity .2s;
+      display:flex; align-items:center; justify-content:center; gap:.7rem; margin-top:1.5rem;
+    }
+    .submit-btn:hover { background:var(--green-dk); transform:translateY(-1px); }
+    .submit-btn:disabled { opacity:.55; transform:none; pointer-events:none; }
+    .submit-btn .btn-spinner { width:18px; height:18px; border:2px solid rgba(0,0,0,.25); border-top-color:var(--dark); border-radius:50%; animation:spin .7s linear infinite; display:none; }
+    .submit-btn.loading .btn-spinner { display:block; }
+    .submit-btn.loading .btn-label { display:none; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .form-note { margin-top:.75rem; text-align:center; font-size:.75rem; color:rgba(255,255,255,.3); }
+    .form-note a { color:rgba(57,229,53,.6); }
+
+    .error-msg { display:none; background:rgba(255,80,80,.1); border:1px solid rgba(255,80,80,.25); border-radius:5px; padding:.75rem 1rem; color:#ff7070; font-size:.8rem; margin-top:.75rem; }
+    .error-msg.show { display:block; }
+
+    /* order summary */
+    .order-summary { position:sticky; top:calc(72px + 1.5rem); background:#181818; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:1.75rem; }
+    .order-summary-title { font-family:var(--font-h); font-size:1rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1.25rem; color:rgba(255,255,255,.7); }
+    #summary-items { display:flex; flex-direction:column; gap:.75rem; margin-bottom:1.25rem; }
+    .sum-item { display:flex; gap:.75rem; align-items:center; }
+    .sum-item-img { width:48px; height:48px; object-fit:contain; background:#1e1e1e; border-radius:5px; flex-shrink:0; }
+    .sum-item-info { flex:1; min-width:0; }
+    .sum-item-name { font-size:.75rem; font-weight:500; color:rgba(255,255,255,.7); line-height:1.3; }
+    .sum-item-qty { font-size:.7rem; color:rgba(255,255,255,.3); margin-top:.15rem; }
+    .sum-item-price { font-family:var(--font-h); font-size:.95rem; font-weight:700; color:var(--white); white-space:nowrap; }
+    .sum-divider { height:1px; background:rgba(255,255,255,.07); margin:.75rem 0; }
+    .sum-row { display:flex; justify-content:space-between; font-size:.8rem; color:rgba(255,255,255,.4); margin-bottom:.4rem; }
+    .sum-total { display:flex; justify-content:space-between; font-family:var(--font-h); font-size:1.2rem; font-weight:800; border-top:1px solid rgba(255,255,255,.1); padding-top:.7rem; margin-top:.3rem; }
+    .sum-total span:last-child { color:var(--green); }
+    .sum-empty { font-size:.85rem; color:rgba(255,255,255,.25); text-align:center; padding:1rem 0; }
+
+    .back-link { display:inline-flex; align-items:center; gap:.4rem; font-size:.8rem; color:rgba(255,255,255,.35); margin-bottom:1.5rem; transition:color .2s; }
+    .back-link:hover { color:rgba(255,255,255,.7); }
+    .back-link svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* mollie badge */
+    .mollie-badge { display:flex; align-items:center; justify-content:center; gap:.5rem; margin-top:1rem; color:rgba(255,255,255,.2); font-size:.72rem; }
+    .mollie-badge svg { width:14px; height:14px; }
+
+    /* footer */
+    footer { background:#0d0d0d; border-top:1px solid rgba(255,255,255,.06); padding:2rem; }
+    .footer-inner { max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-copy { font-size:.78rem; color:rgba(255,255,255,.25); }
+  </style>
+</head>
+<body>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="Brand_assets/Steiger_X_Logo.JPG" alt="Steiger X logo" class="nav-logo" />
+      <span class="nav-name">STEIGER<span>X</span></span>
+    </a>
+    <span class="nav-step">Stap 1 van 2 — Gegevens</span>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- ─── LINKER KOLOM: FORMULIER ─── -->
+  <div>
+    <a href="webshop.html" class="back-link">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Terug naar winkel
+    </a>
+
+    <div class="steps">
+      <span class="step active">Gegevens</span>
+      <span class="step-sep">›</span>
+      <span class="step">Betalen</span>
+      <span class="step-sep">›</span>
+      <span class="step">Bevestiging</span>
+    </div>
+
+    <form id="checkout-form" novalidate>
+
+      <!-- Contactgegevens -->
+      <div class="form-section" style="margin-bottom:1.5rem">
+        <div class="form-section-title">Contact<span>gegevens</span></div>
+        <div class="fgrid2">
+          <div class="fg">
+            <label for="f-voornaam">Voornaam *</label>
+            <input type="text" id="f-voornaam" name="voornaam" autocomplete="given-name" placeholder="Jan" required />
+          </div>
+          <div class="fg">
+            <label for="f-achternaam">Achternaam *</label>
+            <input type="text" id="f-achternaam" name="achternaam" autocomplete="family-name" placeholder="de Vries" required />
+          </div>
+          <div class="fg fg-full">
+            <label for="f-email">E-mailadres *</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" placeholder="jan@bedrijf.nl" required />
+          </div>
+          <div class="fg fg-full">
+            <label for="f-telefoon">Telefoonnummer *</label>
+            <input type="tel" id="f-telefoon" name="telefoon" autocomplete="tel" placeholder="06 12 34 56 78" required />
+          </div>
+          <div class="fg fg-full">
+            <label for="f-bedrijf">Bedrijfsnaam <span style="color:rgba(255,255,255,.25);font-size:.65rem;text-transform:none;letter-spacing:0">(optioneel)</span></label>
+            <input type="text" id="f-bedrijf" name="bedrijf" autocomplete="organization" placeholder="Bouwbedrijf B.V." />
+          </div>
+        </div>
+      </div>
+
+      <!-- Leveringsadres -->
+      <div class="form-section">
+        <div class="form-section-title">Leverings<span>adres</span></div>
+        <div class="fgrid2">
+          <div class="fg fg-row" style="grid-column:1/-1">
+            <div class="fg">
+              <label for="f-straat">Straatnaam *</label>
+              <input type="text" id="f-straat" name="straat" autocomplete="address-line1" placeholder="Dorpsstraat" required />
+            </div>
+            <div class="fg">
+              <label for="f-huisnummer">Huisnr. *</label>
+              <input type="text" id="f-huisnummer" name="huisnummer" autocomplete="address-line2" placeholder="12A" required />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="f-postcode">Postcode *</label>
+            <input type="text" id="f-postcode" name="postcode" autocomplete="postal-code" placeholder="1234 AB" required />
+          </div>
+          <div class="fg">
+            <label for="f-stad">Plaats *</label>
+            <input type="text" id="f-stad" name="stad" autocomplete="address-level2" placeholder="Amsterdam" required />
+          </div>
+          <div class="fg fg-full">
+            <label for="f-opmerking">Opmerking <span style="color:rgba(255,255,255,.25);font-size:.65rem;text-transform:none;letter-spacing:0">(optioneel)</span></label>
+            <input type="text" id="f-opmerking" name="opmerking" placeholder="Bijv. bellen voor levering, begane grond" />
+          </div>
+        </div>
+
+        <div class="error-msg" id="error-msg"></div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span class="btn-label">Doorgaan naar betalen →</span>
+          <span class="btn-spinner"></span>
+        </button>
+
+        <p class="form-note">
+          Veilig betalen via <strong>Mollie</strong> — iDEAL, creditcard &amp; meer.<br>
+          Vragen? <a href="mailto:info@steigerx.nl">info@steigerx.nl</a> · <a href="tel:0640929772">06 40 92 97 72</a>
+        </p>
+
+        <div class="mollie-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          Beveiligd &amp; versleuteld via Mollie
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- ─── RECHTER KOLOM: OVERZICHT ─── -->
+  <div class="order-summary">
+    <div class="order-summary-title">Jouw bestelling</div>
+    <div id="summary-items"><p class="sum-empty">Winkelwagen is leeg</p></div>
+    <div class="sum-divider"></div>
+    <div class="sum-row"><span>Subtotaal excl. btw</span><span id="sum-excl">—</span></div>
+    <div class="sum-row"><span>BTW 21%</span><span id="sum-btw">—</span></div>
+    <div class="sum-total"><span>Totaal incl. btw</span><span id="sum-incl">—</span></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 Steiger X — Alle rechten voorbehouden</p>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+// ─── CHECKOUT PAGE LOGICA ──────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderSummary();
+  redirectIfEmpty();
+});
+
+function redirectIfEmpty() {
+  if (getCartCount() === 0) {
+    window.location.href = 'webshop.html';
+  }
+}
+
+function renderSummary() {
+  const cart    = getCart();
+  const entries = Object.entries(cart).filter(([id]) => PRODUCTS[id]);
+  const itemsEl = document.getElementById('summary-items');
+
+  if (entries.length === 0) {
+    itemsEl.innerHTML = '<p class="sum-empty">Winkelwagen is leeg</p>';
+    document.getElementById('sum-excl').textContent = '—';
+    document.getElementById('sum-btw').textContent  = '—';
+    document.getElementById('sum-incl').textContent = '—';
+    return;
+  }
+
+  itemsEl.innerHTML = entries.map(([id, qty]) => {
+    const p = PRODUCTS[id];
+    return `
+      <div class="sum-item">
+        <img src="${p.img}" alt="${p.naam}" class="sum-item-img" loading="lazy" />
+        <div class="sum-item-info">
+          <div class="sum-item-name">Euroscaffold ${p.naam}</div>
+          <div class="sum-item-qty">Aantal: ${qty}</div>
+        </div>
+        <div class="sum-item-price">${formatEur(p.prijs * qty)}</div>
+      </div>`;
+  }).join('');
+
+  const exclBtw = getCartTotal();
+  const btw     = Math.round(exclBtw * 0.21);
+  const inclBtw = exclBtw + btw;
+
+  document.getElementById('sum-excl').textContent = formatEur(exclBtw);
+  document.getElementById('sum-btw').textContent  = formatEur(btw);
+  document.getElementById('sum-incl').textContent = formatEur(inclBtw);
+}
+
+// ─── FORM SUBMIT ───────────────────────────────────────────────
+document.getElementById('checkout-form').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const errorEl = document.getElementById('error-msg');
+  const submitBtn = document.getElementById('submit-btn');
+  errorEl.classList.remove('show');
+
+  // Validatie
+  const velden = ['voornaam','achternaam','email','telefoon','straat','huisnummer','postcode','stad'];
+  for (const id of velden) {
+    const el = document.getElementById('f-' + id);
+    if (!el.value.trim()) {
+      errorEl.textContent = 'Vul alle verplichte velden in.';
+      errorEl.classList.add('show');
+      el.focus();
+      return;
+    }
+  }
+
+  // Loading state
+  submitBtn.classList.add('loading');
+  submitBtn.disabled = true;
+
+  const klant = {
+    voornaam:   document.getElementById('f-voornaam').value.trim(),
+    achternaam: document.getElementById('f-achternaam').value.trim(),
+    email:      document.getElementById('f-email').value.trim(),
+    telefoon:   document.getElementById('f-telefoon').value.trim(),
+    bedrijf:    document.getElementById('f-bedrijf').value.trim(),
+    straat:     document.getElementById('f-straat').value.trim(),
+    huisnummer: document.getElementById('f-huisnummer').value.trim(),
+    postcode:   document.getElementById('f-postcode').value.trim(),
+    stad:       document.getElementById('f-stad').value.trim(),
+    opmerking:  document.getElementById('f-opmerking').value.trim(),
+  };
+
+  try {
+    const res = await fetch('betalen.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cart: getCart(), klant })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.checkoutUrl) {
+      throw new Error(data.error || 'Er ging iets mis. Probeer opnieuw.');
+    }
+
+    // Sla order op in sessionStorage voor na betaling
+    sessionStorage.setItem('sx_last_order', JSON.stringify({ klant, cart: getCart() }));
+
+    // Stuur door naar Mollie
+    window.location.href = data.checkoutUrl;
+
+  } catch (err) {
+    errorEl.textContent = err.message || 'Er is een fout opgetreden. Probeer het opnieuw.';
+    errorEl.classList.add('show');
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+  }
+});
+
+// ─── CURSOR ────────────────────────────────────────────────────
+const dot = document.getElementById('cursor-dot');
+document.addEventListener('mousemove', e => { dot.style.left = e.clientX+'px'; dot.style.top = e.clientY+'px'; });
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'cursor-ripple';
+  r.style.cssText = 'left:'+e.clientX+'px;top:'+e.clientY+'px;width:26px;height:26px;--dur:.5s';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+});
+document.querySelectorAll('a,button,input').forEach(el => {
+  el.addEventListener('mouseenter', () => dot.classList.add('is-hover'));
+  el.addEventListener('mouseleave', () => dot.classList.remove('is-hover'));
+});
+</script>
+</body>
+</html>
